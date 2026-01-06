@@ -1,0 +1,139 @@
+<?xml version="1.0" ?>
+<robot name="vaibhav" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find vaibhav_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find vaibhav_description)/urdf/vaibhav.trans" />
+<xacro:include filename="$(find vaibhav_description)/urdf/vaibhav.gazebo" />
+<link name="base_link">
+  <inertial>
+    <origin xyz="0.0 8.387684817511694e-18 0.017500000000000005" rpy="0 0 0"/>
+    <mass value="2.1279809519104913"/>
+    <inertia ixx="0.001529" iyy="0.001529" izz="0.002623" ixy="0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://vaibhav_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://vaibhav_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="link2_1">
+  <inertial>
+    <origin xyz="0.01270326523527806 0.0 0.052723840136632255" rpy="0 0 0"/>
+    <mass value="7.25444132243496"/>
+    <inertia ixx="0.010787" iyy="0.012526" izz="0.010713" ixy="0.0" iyz="0.0" ixz="-0.001692"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.0 -0.0 -0.035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://vaibhav_description/meshes/link2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.0 -0.0 -0.035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://vaibhav_description/meshes/link2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="link3_1">
+  <inertial>
+    <origin xyz="0.05721563614495698 0.0 0.010839030418885606" rpy="0 0 0"/>
+    <mass value="7.662489928150581"/>
+    <inertia ixx="0.011029" iyy="0.01406" izz="0.012512" ixy="0.0" iyz="0.0" ixz="-0.001887"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.06515 -0.0 -0.100764" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://vaibhav_description/meshes/link3_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.06515 -0.0 -0.100764" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://vaibhav_description/meshes/link3_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="link4_1">
+  <inertial>
+    <origin xyz="-0.03667603588920726 6.374515393127526e-18 0.059658450159627896" rpy="0 0 0"/>
+    <mass value="11.200119489263042"/>
+    <inertia ixx="0.016703" iyy="0.033852" izz="0.031018" ixy="0.0" iyz="0.0" ixz="0.004024"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.139257 -0.0 -0.163743" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://vaibhav_description/meshes/link4_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.139257 -0.0 -0.163743" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://vaibhav_description/meshes/link4_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="link5_1">
+  <inertial>
+    <origin xyz="-0.056726498481550466 8.561983117493956e-18 0.020347544165859432" rpy="0 0 0"/>
+    <mass value="8.338644576780231"/>
+    <inertia ixx="0.014506" iyy="0.017168" izz="0.012951" ixy="-0.0" iyz="0.0" ixz="0.003003"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.017 -0.0 -0.232246" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://vaibhav_description/meshes/link5_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.017 -0.0 -0.232246" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://vaibhav_description/meshes/link5_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="Rigid 12" type="fixed">
+  <origin xyz="0.0 0.0 0.035" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="link2_1"/>
+</joint>
+
+<joint name="Revolute 13" type="continuous">
+  <origin xyz="0.06515 0.0 0.065764" rpy="0 0 0"/>
+  <parent link="link2_1"/>
+  <child link="link3_1"/>
+  <axis xyz="1.0 0.0 0.0"/>
+</joint>
+
+<joint name="Revolute 14" type="continuous">
+  <origin xyz="0.074107 0.0 0.062979" rpy="0 0 0"/>
+  <parent link="link3_1"/>
+  <child link="link4_1"/>
+  <axis xyz="0.0 0.0 1.0"/>
+</joint>
+
+<joint name="Revolute 15" type="continuous">
+  <origin xyz="-0.122257 0.0 0.068503" rpy="0 0 0"/>
+  <parent link="link4_1"/>
+  <child link="link5_1"/>
+  <axis xyz="-1.0 0.0 0.0"/>
+</joint>
+
+</robot>
